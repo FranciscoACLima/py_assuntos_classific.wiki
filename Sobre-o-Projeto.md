@@ -6,12 +6,14 @@ Com o tempo, depois de vários mutirões para triagem e análise de petições d
 A primeira ideia foi definir fragmentos de textos que se aparecessem no texto, na mesma sequência identificaria o assunto, então para concluir o tipo de uma petição duas listas eram passadas no texto:
 
 ```python
-{'pedido de suspensao por parcelamento':
-    marcas_inicias = (
+{91919:
+    'titulo':
+        'pedido de suspensao por parcelamento',
+    'marcas_inicias': (
        'vem requer',
        'vem solicitar',
     ),
-    marcas_finais = (
+    'marcas_finais': (
         'suspensao do processo pelo prazo do parcelamento',
         'suspensao da execucao pelo prazo do parcelamento',
     ),
