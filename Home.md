@@ -1,1 +1,3 @@
-Welcome to the py_texto_classif wiki!
+
+Páginas:
+[Sobre o Projeto](https://github.com/FranciscoACLima/py_texto_classif/wiki/Sobre-o-Projeto)
