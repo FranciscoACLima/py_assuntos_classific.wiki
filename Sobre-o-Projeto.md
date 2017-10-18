@@ -22,4 +22,22 @@ A primeira ideia foi definir fragmentos de textos que se aparecessem no texto, n
 
 A ferramenta era muito simples, se um dos itens de marcas_iniciais fosse encontrado, procurava um dos itens de marcas_finais. O problema era que atendia os casos mais simples, bem padronizados, que felizmente era a maioria, mas não funcionava bem com textos contendo mais assuntos e, conforme as listas de assuntos iam crescendo, a tendência de um entrar em conflito com outro começou a crescer.
 
-## Como funciona
+## A Solução
+
+A nova estrutura de dados usada na classificação do texto funciona baseada em chaves listas do tipo contem; nao_contem; comeca_com. O sistema avalia primeiramente as listas de exclusão nao_contem:
+
+```python
+{8313:
+    'sequencia': 0,
+    'titulo': 'Pedido de Suspensao por Parcelamento',
+    'contem': (
+       'informa que [(celebrou|firmou)] acordo de parcelamento',
+       'requer[(|er)] suspensao d[(o|a)] [(processo|execucao)] pelo prazo do parcelamento',
+       'informa a executada que optou por efetuar parcelamento do debito',
+    ),
+    'nao_contem': (
+        'nao [(celebrou|firmou)] acordo',
+    )
+}
+
+```
