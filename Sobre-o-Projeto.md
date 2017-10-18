@@ -24,7 +24,10 @@ A ferramenta era muito simples, se um dos itens de marcas_iniciais fosse encontr
 
 ## A Solução
 
-A nova estrutura de dados usada na classificação do texto funciona baseada em chaves listas do tipo contem; nao_contem; comeca_com. O sistema avalia primeiramente as listas de exclusão nao_contem:
+A nova estrutura de dados usada na classificação do texto funciona baseada em chaves listas do tipo contem; nao_contem; comeca_com. O sistema avalia primeiramente as listas de exclusão nao_contem, se houver e depois comeca_com e por final contem. As frases de buscas são avaliadas por semelhança e podem ser divididas em fragmentos do tipo e/ou. Um fragmento sempre começa com [( e termina com )]. Um | divide os termos formando uma lista do tipo OU, como por exemplo [(celebrou|firmou)], uma das duas palavras podem aparecer na frase ou [(|er)] que indica que 'er' pode aparecer ou não porque o | está vazio de um lado.
+Como a comparação de cada fragmento é feita por semelhança, o sistema ajusta o início do próximo fragmento quando o mesmo é encontrado. Quanto menor sejam os tamanhos do fragmento, mais exatidão no texto é necessário.
+
+Se um fragmento for importante, ou seja, tenha que ser analisado com maior critério, pode ser passado sem | como por exemplo: se o fragmento [(art. 924, II )] for comparado com uma frase que contenha 'art. 924, III ' mesmo com uma grande semelhança entre os termos o sistema não vai trazer o fragmento como encontrado.
 
 ```python
 {8313:
